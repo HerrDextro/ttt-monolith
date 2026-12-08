@@ -153,8 +153,9 @@ app.MapGet("/healthz", () => Results.Json(new HealthResponse("ok"), AppJsonConte
 app.MapOpenApi("/openapi/{documentName}.json");
 
 // Unknown API routes are 404s; every other path is the single-page app.
-app.MapFallback("/api/{**rest}", () =>
-    new Failure(404, "not_found", "No such endpoint.").ToResult());
+// (A normal catch-all route, not MapFallback: a second fallback would shadow the SPA fallback.)
+app.Map("/api/{**rest}", () => new Failure(404, "not_found", "No such endpoint.").ToResult())
+    .ExcludeFromDescription();
 app.MapFallbackToFile("index.html", new StaticFileOptions
 {
     OnPrepareResponse = ctx => ctx.Context.Response.Headers.CacheControl = "no-cache",

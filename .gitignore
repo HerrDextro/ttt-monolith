@@ -12,3 +12,4 @@ publish/
 *.db-shm
 *.db-wal
 .env
+src/Cube4.Api/wwwroot/

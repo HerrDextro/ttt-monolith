@@ -1,0 +1,12 @@
+**/bin
+**/obj
+**/node_modules
+web/build
+web/.svelte-kit
+**/*.db
+**/*.db-*
+.git
+.vs
+.vscode
+.idea
+tests

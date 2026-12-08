@@ -1,0 +1,21 @@
+# docker compose up -d --build
+# Put CUBE4_JWT_KEY in a .env file next to this file (at least 32 random characters):
+#   openssl rand -hex 32
+services:
+  cube4:
+    build: .
+    image: cube4:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      CUBE4_JWT_KEY: ${CUBE4_JWT_KEY:?Set CUBE4_JWT_KEY in .env}
+      Game__GraceSeconds: "60"
+      Auth__BcryptWorkFactor: "11"
+      # IP of the reverse proxy in front of this container, so rate limits see real client IPs.
+      ForwardedHeaders__KnownProxy: ""
+    volumes:
+      - cube4-data:/data
+
+volumes:
+  cube4-data:

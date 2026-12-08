@@ -1,0 +1,258 @@
+@import '@fontsource-variable/bricolage-grotesque';
+
+/* Engineering pad: pale green-grey paper, ruled grid, graphite ink, three marker inks. */
+:root {
+	--paper: #e8eee6;
+	--paper-raised: #f3f7f1;
+	--rule: #c5d3c2;
+	--rule-strong: #9db29a;
+	--ink: #262b27;
+	--ink-soft: #56615a;
+	--ink-faint: #7d8a80;
+
+	--x: #d7263d;
+	--o: #1f5fc9;
+	--d: #c27a00;
+	--x-wash: #f6d4d8;
+	--o-wash: #d3e0f7;
+	--d-wash: #f2e2c2;
+
+	--good: #2f7a3e;
+	--warn: #b4580b;
+
+	--radius: 6px;
+	--font: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+
+	--step--1: 0.8rem;
+	--step-0: 0.9375rem;
+	--step-1: 1.1875rem;
+	--step-2: 1.5rem;
+	--step-3: 1.875rem;
+
+	color-scheme: light;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	font-size: 100%;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: var(--font);
+	font-size: var(--step-0);
+	line-height: 1.5;
+	color: var(--ink);
+	background-color: var(--paper);
+	/* The pad's ruling: fine lines every 8px, stronger every 40px. */
+	background-image:
+		linear-gradient(var(--rule) 1px, transparent 1px),
+		linear-gradient(90deg, var(--rule) 1px, transparent 1px),
+		linear-gradient(color-mix(in srgb, var(--rule) 45%, transparent) 1px, transparent 1px),
+		linear-gradient(90deg, color-mix(in srgb, var(--rule) 45%, transparent) 1px, transparent 1px);
+	background-size:
+		40px 40px,
+		40px 40px,
+		8px 8px,
+		8px 8px;
+	font-variant-numeric: tabular-nums;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.15;
+	margin: 0;
+	font-stretch: 85%;
+}
+
+h1 {
+	font-size: var(--step-3);
+	font-weight: 750;
+	letter-spacing: -0.02em;
+}
+
+h2 {
+	font-size: var(--step-2);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+h3 {
+	font-size: var(--step-1);
+	font-weight: 650;
+}
+
+p {
+	margin: 0;
+}
+
+a {
+	color: var(--o);
+	text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+	outline: 2px solid var(--o);
+	outline-offset: 2px;
+}
+
+.panel {
+	background: var(--paper-raised);
+	border: 1px solid var(--rule-strong);
+	border-radius: var(--radius);
+	padding: 1rem 1.125rem;
+}
+
+.muted {
+	color: var(--ink-soft);
+}
+
+.small {
+	font-size: var(--step--1);
+}
+
+button,
+.button {
+	font: inherit;
+	font-weight: 600;
+	font-size: var(--step-0);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	padding: 0.45rem 0.9rem;
+	border-radius: var(--radius);
+	border: 1.5px solid var(--ink);
+	background: transparent;
+	color: var(--ink);
+	cursor: pointer;
+	text-decoration: none;
+	line-height: 1.2;
+}
+
+button:hover:not(:disabled),
+.button:hover {
+	background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+button.primary,
+.button.primary {
+	background: var(--ink);
+	color: var(--paper-raised);
+}
+
+button.primary:hover:not(:disabled),
+.button.primary:hover {
+	background: color-mix(in srgb, var(--ink) 85%, var(--paper));
+}
+
+button.quiet {
+	border-color: transparent;
+	color: var(--ink-soft);
+	padding-inline: 0.5rem;
+}
+
+button.danger {
+	border-color: var(--x);
+	color: var(--x);
+}
+
+button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+input,
+select {
+	font: inherit;
+	color: var(--ink);
+	background: #fff;
+	border: 1.5px solid var(--rule-strong);
+	border-radius: var(--radius);
+	padding: 0.45rem 0.6rem;
+	min-width: 0;
+}
+
+input:disabled {
+	background: var(--paper);
+	color: var(--ink-faint);
+}
+
+label.field {
+	display: grid;
+	gap: 0.25rem;
+	font-weight: 600;
+	font-size: var(--step--1);
+	color: var(--ink-soft);
+}
+
+.error {
+	color: var(--x);
+	font-weight: 600;
+}
+
+/* A segmented choice built from radio-like buttons. */
+.seg {
+	display: inline-flex;
+	border: 1.5px solid var(--ink);
+	border-radius: var(--radius);
+	overflow: hidden;
+}
+
+.seg button {
+	border: 0;
+	border-radius: 0;
+	font-weight: 550;
+	padding: 0.35rem 0.75rem;
+}
+
+.seg button + button {
+	border-left: 1.5px solid var(--ink);
+}
+
+.seg button[aria-pressed='true'] {
+	background: var(--ink);
+	color: var(--paper-raised);
+}
+
+table.rows {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+table.rows th {
+	text-align: left;
+	font-weight: 600;
+	font-size: var(--step--1);
+	color: var(--ink-soft);
+	padding: 0.25rem 0.5rem;
+	border-bottom: 1.5px solid var(--ink);
+}
+
+table.rows td {
+	padding: 0.55rem 0.5rem;
+	border-bottom: 1px solid var(--rule);
+	vertical-align: middle;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+		animation: none !important;
+	}
+}
