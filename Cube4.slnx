@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Cube4.Api/Cube4.Api.csproj" />
     <Project Path="src/Cube4.Engine/Cube4.Engine.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Cube4.Api.Tests/Cube4.Api.Tests.csproj" />
     <Project Path="tests/Cube4.Engine.Tests/Cube4.Engine.Tests.csproj" />
   </Folder>
 </Solution>
