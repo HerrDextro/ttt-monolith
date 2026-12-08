@@ -1,0 +1,14 @@
+bin/
+obj/
+*.user
+.vs/
+.vscode/
+.idea/
+node_modules/
+web/build/
+web/.svelte-kit/
+publish/
+*.db
+*.db-shm
+*.db-wal
+.env
